@@ -6,15 +6,7 @@ app.get('/api',async (req,res)=>{
     try{
         const data = await fetch("https://dummyjson.com/recipes?limit=110&skip=0");
         const jsonData = await data.json();
-        const usefulData = [];
-        for(var i=0; i<jsonData.recipes.length; i++){
-            var usefulDataNested = [];
-            for(var j=0; j<3; j++){
-                usefulDataNested.push(jsonData.recipes[i+j]);
-            }
-            usefulData.push(usefulDataNested);
-        }
-        res.json(usefulData);
+        res.json(jsonData.recipes);
     } catch(err){
         res.status(404);
     }
